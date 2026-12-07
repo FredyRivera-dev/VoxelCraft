@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Ported third-party game engine (plain JavaScript).
+    "lib/voxelcraft/**",
   ]),
 ]);
 
