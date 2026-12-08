@@ -12,10 +12,13 @@ Minecraft-style voxel game that runs entirely in the browser, with no server. Bu
 ```
 app/
   page.tsx                  Renders the game
+  api/                      Share link endpoints (links, worlds)
   layout.tsx                Layout and metadata
 components/voxelcraft/
   VoxelcraftGame.tsx        UI (menus, HUD) and game lifecycle
   voxelcraft.css            Styles, scoped to .vc-root
+lib/server/
+  links.ts                  Turso storage, limits and validation for share links
 lib/voxelcraft/
   01-utilities.js           Utilities and event bus
   02-registry.js            Blocks and items
@@ -37,6 +40,7 @@ lib/voxelcraft/
   18-hud-persistence.js     HUD, saving and menus
   19-game.js                Bootstrap and main loop
   20-touch.js               Touch controls (landscape only)
+  21-cloud.js               Optional online share links
   lifecycle.js              Listener registry and cleanup
   index.js                  Entry point (startVoxelcraft)
 ```
@@ -49,3 +53,12 @@ npm run dev
 ```
 
 The world is saved to `localStorage`, storing only the blocks you changed (the rest regenerates from the seed). Touch devices get on-screen controls in landscape. From the pause menu (Esc) you can export or import a JSON file, or copy a link that opens the world directly (`#game=...`).
+
+## Online share links (optional)
+
+Copy `.env.example` to `.env.local` and set `GENERATE_LINKS=true`, `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` (server only, never `NEXT_PUBLIC_`). Copy Share Link then uploads the world and copies a short `?w=<id>` link.
+
+- Only the browser that created the link can update it, using a random edit token kept in its `localStorage`. The server stores just a hash of that token. Everyone else opens a local copy.
+- The shared copy is updated while you play, only when something changed and at most every 2 minutes.
+- Uploads are capped in size, rate limited per IP and expire after 90 days without updates (see `.env.example`).
+- Without the flag, or if the server cannot be reached, the button falls back to an offline `#game=` link.
