@@ -36,6 +36,7 @@ lib/voxelcraft/
   17-sky.js                 Day/night cycle and weather
   18-hud-persistence.js     HUD, saving and menus
   19-game.js                Bootstrap and main loop
+  20-touch.js               Touch controls (landscape only)
   lifecycle.js              Listener registry and cleanup
   index.js                  Entry point (startVoxelcraft)
 ```
@@ -47,4 +48,4 @@ npm install
 npm run dev
 ```
 
-The world is saved to `localStorage`. From the pause menu (Esc) you can export or import a JSON file, or copy a link that opens the world directly (`#game=...`).
+The world is saved to `localStorage`, storing only the blocks you changed (the rest regenerates from the seed). Touch devices get on-screen controls in landscape. From the pause menu (Esc) you can export or import a JSON file, or copy a link that opens the world directly (`#game=...`).

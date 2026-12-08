@@ -86,7 +86,7 @@ export default function VoxelcraftGame() {
           <div><b>Hoe</b> on dirt → farmland; <b>seeds</b> on farmland; <b>shears</b> on sheep</div>
           <div><b>Flint &amp; steel</b> on TNT to ignite; <b>bucket</b> on water/lava</div>
         </div>
-        <p className="warn">World auto-saves to localStorage every 60 s. Modified chunks only are stored; the rest regenerates from the seed.</p>
+        <p className="warn">World auto-saves to localStorage every 60 s. Only the blocks you changed are stored; the rest regenerates from the seed.</p>
       </div>
     </div>
       <div id="death" className="overlay hidden">
