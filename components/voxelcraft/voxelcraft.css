@@ -115,7 +115,7 @@
 .vc-root #tc-close { display: none; position: absolute; top: calc(8px + env(safe-area-inset-top, 0px)); right: calc(8px + env(safe-area-inset-right, 0px)); z-index: 20; padding: 8px 14px; background: #6f6f6f; color: #fff; border: 2px solid; border-color: #aaa #2b2b2b #2b2b2b #aaa; font-family: inherit; font-size: 13px; }
 .vc-root #rotate-hint { display: none; position: absolute; inset: 0; z-index: 100; padding: 24px; align-items: center; justify-content: center; text-align: center; background: #000; color: #fff; font-size: 16px; }
 .vc-root.vc-touch { touch-action: none; overscroll-behavior: none; -webkit-touch-callout: none; }
-.vc-root.vc-touch .panel { touch-action: pan-y; min-width: 0 !important; max-width: 96vw; max-height: 94vh; }
+.vc-root.vc-touch .panel { touch-action: pan-y; min-width: 0 !important; max-width: 96vw; max-height: 94vh; max-height: 94dvh; }
 .vc-root.vc-touch #tc-close { display: block; }
 .vc-root.vc-touch #hotbar { z-index: 6; pointer-events: auto; bottom: 4px; }
 .vc-root.vc-touch .hslot { width: 40px; height: 40px; }
@@ -123,6 +123,15 @@
 .vc-root.vc-touch #bars { bottom: 54px; }
 .vc-root.vc-touch #itemname { bottom: 84px; }
 .vc-root.vc-touch #msgs { bottom: 100px; }
-@media (orientation: portrait) {
-  .vc-root.vc-touch #rotate-hint { display: flex; }
-}
+
+.vc-root #rotate-hint { flex-direction: column; gap: 14px; }
+.vc-root #rotate-hint p { margin: 0; max-width: 340px; line-height: 1.4; }
+.vc-root #rotate-hint .note { font-size: 12px; color: #aaa; }
+.vc-root.vc-touch.vc-rotate #rotate-hint { display: flex; }
+.vc-root.vc-touch.vc-portrait .hslot { width: min(40px, calc((100vw - 16px) / 9)); height: min(40px, calc((100vw - 16px) / 9)); }
+.vc-root.vc-touch.vc-portrait .hslot img { width: 70%; height: 70%; }
+.vc-root input, .vc-root select, .vc-root textarea { -webkit-user-select: text; user-select: text; }
+
+.vc-root #vc-error { position: absolute; left: 8px; right: 8px; top: 8px; z-index: 120; padding: 10px; background: rgba(0, 0, 0, 0.9); color: #ffb4b4; border: 2px solid #a33; font-size: 12px; max-height: 60%; overflow: auto; user-select: text; -webkit-user-select: text; }
+.vc-root #vc-error pre { margin: 6px 0; white-space: pre-wrap; word-break: break-word; color: #ddd; }
+.vc-root #vc-error .btn { margin-right: 6px; padding: 6px 10px; font-size: 12px; }

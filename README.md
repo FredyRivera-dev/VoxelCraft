@@ -41,6 +41,7 @@ lib/voxelcraft/
   19-game.js                Bootstrap and main loop
   20-touch.js               Touch controls (landscape only)
   21-cloud.js               Optional online share links
+  22-diagnostics.js         On-screen error and graphics-context reporting
   lifecycle.js              Listener registry and cleanup
   index.js                  Entry point (startVoxelcraft)
 ```
